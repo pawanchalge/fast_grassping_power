@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CogniFlex | Professional Cognitive Speed & Memory Trainer</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons for clean indicators -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js for premium analytics rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="grid-overlay"></div>
+    
+    <div class="app-container">
+        <!-- Top App Bar -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-icon">⚡</div>
+                <div>
+                    <h1>CogniFlex</h1>
+                    <span class="subtitle">Peak Performance Trainer</span>
+                </div>
+            </div>
+            <div class="global-stats">
+                <div class="global-stat-card">
+                    <span class="global-stat-label">Daily Streak</span>
+                    <span class="global-stat-value" id="streakVal">1 Day</span>
+                </div>
+                <div class="global-stat-card">
+                    <span class="global-stat-label">Cognitive Rank</span>
+                    <span class="global-stat-value" id="rankVal" style="color: var(--neon-purple);">Initializing</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            
+            <!-- 1. SPLASH / DASHBOARD SCREEN -->
+            <section id="splash-screen" class="screen active">
+                <div class="splash-grid">
+                    
+                    <!-- Hero Info Column -->
+                    <div class="hero-text-section">
+                        <h2>Master Your <span class="text-gradient-purple">Working Memory</span> & <span class="text-gradient-blue">Reaction Speed</span></h2>
+                        <p class="hero-description">
+                            Train like the top 1%. CogniFlex isolates and exercises your brain's raw processing power, visual field search speed, and sensory inhibition filters. Form scientifically backed neural pathways through rapid, repeated daily sessions.
+                        </p>
+                        
+                        <h3 class="modes-section-title">Select Your Training Program</h3>
+                        <div class="modes-grid">
+                            
+                            <!-- Recall Card -->
+                            <div class="mode-card mode-recall" onclick="startTraining('recall')">
+                                <div class="mode-icon"><i data-lucide="brain"></i></div>
+                                <h3>Pattern Recall</h3>
+                                <p>Enhances spatial intelligence, working memory retention, and sequential coordination. Memorize and trace flashing neural paths.</p>
+                                <div class="mode-stats">
+                                    <span>High Level: <strong id="recallHigh">0</strong></span>
+                                    <span>Best Score: <strong id="recallScore">0</strong></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Schulte Card -->
+                            <div class="mode-card mode-schulte" onclick="startTraining('schulte')">
+                                <div class="mode-icon"><i data-lucide="scan-eye"></i></div>
+                                <h3>Speed Schulte</h3>
+                                <p>Trains visual scanning speed, peripheral vision awareness, and spatial focus. Locate and click numbered matrix grids in order.</p>
+                                <div class="mode-stats">
+                                    <span>Best Time: <strong id="schulteHigh">--s</strong></span>
+                                    <span>Avg Speed: <strong id="schulteAvg">--s</strong></span>
+                                </div>
+                            </div>
+                            
+                            <!-- Stroop Card -->
+                            <div class="mode-card mode-stroop" onclick="startTraining('stroop')">
+                                <div class="mode-icon"><i data-lucide="split"></i></div>
+                                <h3>Stroop Inhibition</h3>
+                                <p>Improves impulse control, mental flexibility, and sensory processing. Suppress conflicting word colors under extreme time limits.</p>
+                                <div class="mode-stats">
+                                    <span>Best Score: <strong id="stroopHigh">0</strong></span>
+                                    <span>Accuracy: <strong id="stroopAvg">0%</strong></span>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- Side Info & Radar Chart Column -->
+                    <div class="splash-right">
+                        <div class="science-card">
+                            <h3><i data-lucide="activity"></i> Cognitive Science Focus</h3>
+                            <ul>
+                                <li><strong>Prefrontal Cortex Isolation:</strong> Training target for working memory capacity.</li>
+                                <li><strong>Peripheral Scanning:</strong> Expands visual capture, increasing reading comprehension rates.</li>
+                                <li><strong>Executive Inhibition Control:</strong> Heightens resilience against mental fatigue and distractions.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <h3><i data-lucide="line-chart"></i> Training Performance Profile</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ACTIVE GAME ARENA SCREEN -->
+            <section id="game-screen" class="screen">
+                <div class="game-layout">
+                    
+                    <!-- Sidebar Dashboard inside Game -->
+                    <div class="game-info-sidebar">
+                        <div class="sidebar-mode-indicator" id="gameModeTitle">
+                            <span id="gameModeIconContainer"><i data-lucide="brain" id="gameModeIcon"></i></span>
+                            <span id="gameModeText">Pattern Recall</span>
+                        </div>
+                        
+                        <div class="sidebar-stats-list">
+                            <div class="sidebar-stat-row">
+                                <span>Current Level</span>
+                                <strong id="currentLevel">1</strong>
+                            </div>
+                            <div class="sidebar-stat-row">
+                                <span>Active Score</span>
+                                <strong id="currentScore">0</strong>
+                            </div>
+                            <div class="sidebar-stat-row" id="timeRow">
+                                <span>Speed / Time</span>
+                                <strong id="currentTime">0.00s</strong>
+                            </div>
+                        </div>
+                        
+                        <!-- Premium Circular Progress Timer -->
+                        <div class="progress-ring-container">
+                            <svg class="progress-ring" width="160" height="160">
+                                <circle stroke="rgba(255,255,255,0.03)" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+                                <circle id="timerCircle" stroke="var(--neon-blue)" stroke-width="8" stroke-dasharray="440" stroke-dashoffset="0" stroke-linecap="round" fill="transparent" r="70" cx="80" cy="80" class="progress-ring-circle"/>
+                            </svg>
+                            <span class="progress-timer-text" id="timerNumber">--</span>
+                        </div>
+                        
+                        <button class="btn btn-secondary w-full" onclick="exitGame()">
+                            <i data-lucide="home"></i> Quit Training
+                        </button>
+                    </div>
+                    
+                    <!-- Interactive Game Field -->
+                    <div class="game-arena" id="arena">
+                        <div class="instruction-banner" id="gameInstruction">Memorize the highlighted tile order</div>
+                        
+                        <!-- Sub-arenas will be injected here by Javascript -->
+                        <div id="game-playground" style="width: 100%; display: flex; align-items: center; justify-content: center;"></div>
+                        
+                        <!-- Overlay Countdown Screen -->
+                        <div class="countdown-overlay" id="countdownOverlay" style="display: none;">
+                            <div class="countdown-number" id="countdownText">3</div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <!-- Dynamic Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
