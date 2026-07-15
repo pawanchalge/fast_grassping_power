@@ -1,4 +1,4 @@
-# 🧠 CogniFlex -- Professional Cognitive Speed & Memory Trainer
+#  CogniFlex -- Professional Cognitive Speed & Memory Trainer
 
 CogniFlex is a modern browser-based brain training application designed
 to improve memory, attention, processing speed, and cognitive
